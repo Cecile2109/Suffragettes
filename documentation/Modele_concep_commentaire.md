@@ -10,7 +10,7 @@ Le modèle conceptuel a été construit afin de collecter et structurer les info
 
 # Présentation générale du modèle
 
-Le modèle est organisé autour de la classe centrale **Suffragiste**, qui représente chaque militante étudiée.
+Le modèle est organisé autour de la classe centrale **personne**, qui représente chaque militante étudiée.
 
 Autour de cette entité principale on retrouve plusieurs entités permettant de documenter :
 
@@ -75,7 +75,7 @@ Cette entité constitue un indicateur important du capital culturel.
 
 # Classe Organisation
 
-L'entité *Organisation* permet de documenter les réseaux militants, politiques et associatifs auxquels les personnes ont participé.
+L'entité **Organisation** permet de documenter les réseaux militants, politiques et associatifs auxquels les personnes ont participé.
 
 Chaque organisation est caractérisée notamment par :
 
@@ -187,6 +187,6 @@ Cette structure permet de répondre aux principales questions de recherche conce
 
 # Limites du modèle
 
-Certaines informations biographiques sont parfois absentes des sources historiques. Il sera donc possible que certaines données soient inconnues pour certaines militantes. U
+Certaines informations biographiques sont parfois absentes des sources historiques. Il sera donc possible que certaines données soient inconnues pour certaines militantes.
 
 Le modèle a néanmoins été conçu de manière suffisamment souple pour intégrer des informations partielles tout en conservant une structure homogène permettant les comparaisons entre individus, groupes sociaux et pays.
