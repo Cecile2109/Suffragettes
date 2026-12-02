@@ -25,15 +25,16 @@ Cette structure permet d'établir des comparaisons entre les militantes, les pay
 
 ---
 
-# Classe Suffragiste
+# Classe personne
 
-La classe **Suffragiste** constitue le cœur du modèle.
+La classe **personne** constitue le cœur du modèle.
 
 Elle regroupe les informations suivantes :
 
 - nom ;
 - date de naissance ;
 - date de décès ;
+- lieu de naissance ;
 - pays d'origine.
 
 Cette entité contient également des informations nécessaires à l'étude des différentes formes de capital :
@@ -42,9 +43,13 @@ Cette entité contient également des informations nécessaires à l'étude des 
 - formation universitaire ;
 - origine sociale ;
 - statut matrimonial ;
-- présence de militants dans la famille.
+- présence de militants dans la famille;
+- profession du père;
+- profession du conjoint;
+- autres militants dans la famille.
 
-Ces variables permettent de comparer les profils sociaux des militantes et d'identifier les facteurs favorisant leur engagement politique.
+
+Ces variables permettent de comparer les profils sociaux des militantes et d'identifier les facteurs favorisant leur engagement politique. Elles permettent également de renseigner sur leur accès aux ressources culturelles, économiques et relationnelles.
 
 ---
 
@@ -70,16 +75,22 @@ Cette entité constitue un indicateur important du capital culturel.
 
 # Classe Organisation
 
-L'entité **Organisation** permet de documenter les différents réseaux auxquels les militantes appartiennent.
+L'entité *Organisation* permet de documenter les réseaux militants, politiques et associatifs auxquels les personnes ont participé.
 
-Ces organisations peuvent être :
+Chaque organisation est caractérisée notamment par :
 
-- des associations féministes ;
-- des organisations suffragistes ;
-- des partis politiques ;
-- des réseaux internationaux.
+- son nom ;
+- son type ;
+- son pays de siège.
 
-L'analyse de ces affiliations permet d'étudier le capital social des suffragistes ainsi que leur degré d'intégration dans les réseaux militants.
+Les principaux types retenus sont :
+
+- association féministe ;
+- organisation suffragiste ;
+- parti politique ;
+- réseau international.
+
+Les affiliations sont enregistrées via la table MEMBERSHIP, qui conserve également les dates d'appartenance et les références aux sources utilisées. Cette entité permet d'étudier le capital social des militantes ainsi que leur intégration dans différents réseaux nationaux et transnationaux.
 
 ---
 
@@ -118,61 +129,37 @@ Cette information permet d'analyser les stratégies militantes privilégiées pa
 
 ---
 
-# Classe Famille
-
-L'entité **Famille** documente l'environnement familial de chaque militante.
-
-Les informations retenues sont :
-
-- profession du père ;
-- profession du conjoint ;
-- présence d'autres militants dans la famille.
-
-Cette entité permet d'étudier les ressources sociales et économiques transmises par le milieu familial.
-
-Elle contribue également à comprendre l'influence éventuelle de la famille sur l'engagement politique.
-
----
-
 # Relations entre les classes
 
 ## Relation « exerce »
 
-Cette relation relie une suffragiste à une profession.
+Cette relation associe une personne à une profession par l'intermédiaire de la table PERSONNE_PROFESSION. 
 
-Elle permet d'étudier les liens entre activité professionnelle et engagement politique.
+Elle permet de représenter les différentes activités professionnelles exercées au cours de la vie ainsi que leur durée.
 
 ---
 
-## Relation « appartient à »
+## Relation « membership »
 
-Cette relation relie une suffragiste à une organisation.
+Cette relation associe une personne à une organisation par l'intermédiaire de la table MEMBERSHIP. 
 
-Elle permet d'analyser l'insertion des militantes dans différents réseaux associatifs et politiques.
+Elle permet de reconstituer les parcours militants et les réseaux fréquentés par les personnes étudiées.
 
 ---
 
 ## Relation « occupe »
 
-Cette relation relie une suffragiste à une fonction dirigeante.
+Cette relation associe une personne à une fonction dirigeante à travers la table PERSONNE_FONCTION. 
 
-Elle sert à identifier les militantes ayant acquis un rôle important au sein des organisations.
+Elle permet d'identifier les responsabilités assumées dans différentes organisations au cours du temps
 
 ---
 
 ## Relation « pratique »
 
-Cette relation relie une suffragiste aux différents types d'action qu'elle utilise.
+Cette relation associe une personne à un type d'action par l'intermédiaire de la table PERSONNE_ACTION. 
 
-Elle permet d'observer la diversité des modes de mobilisation.
-
----
-
-## Relation « appartient à une famille »
-
-Cette relation associe chaque suffragiste aux informations concernant son milieu familial.
-
-Elle contribue à l'étude des déterminants sociaux de l'engagement militant.
+Elle permet d'observer la diversité des modes d'action utilisés par les militantes.
 
 ---
 
@@ -200,6 +187,6 @@ Cette structure permet de répondre aux principales questions de recherche conce
 
 # Limites du modèle
 
-Certaines informations biographiques sont parfois absentes des sources historiques. Il sera donc possible que certaines données soient inconnues pour certaines militantes.
+Certaines informations biographiques sont parfois absentes des sources historiques. Il sera donc possible que certaines données soient inconnues pour certaines militantes. U
 
 Le modèle a néanmoins été conçu de manière suffisamment souple pour intégrer des informations partielles tout en conservant une structure homogène permettant les comparaisons entre individus, groupes sociaux et pays.
